@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><p class="eyebrow">DISCOVER · CREATE · PLAY</p><h1>Превратите интерес<br>в игру.</h1><p>Выберите тему, изучите источники и создайте пять викторин.</p>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Например, космос, океан, архитектура"><button>Найти темы</button></form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if query and not results and not error %}<p class="muted">Ничего не найдено. Попробуйте другой запрос.</p>{% endif %}
+{% if results %}<h2>Результаты поиска</h2><div class="grid">{% for item in results %}<article class="card"><h3>{{ item.title }}</h3><form method="post" action="/topics/add"><input type="hidden" name="title" value="{{ item.title }}"><button>Выбрать тему</button></form><a href="{{ item.url }}" target="_blank">Статья Wikipedia ↗</a></article>{% endfor %}</div>{% endif %}
+</section>
+<section><div class="section-head"><div><p class="eyebrow">LIBRARY</p><h2>Ваши темы</h2></div></div>
+{% if topics %}<div class="grid">{% for t in topics %}<a class="card topic-card" href="/topics/{{ t.id }}"><span class="pill">Тема</span><h3>{{ t.title }}</h3><p>{{ t.views_30d }} просмотров</p><small>{{ t.popularity_note }}</small></a>{% endfor %}</div>{% else %}<div class="empty"><div class="empty-icon">✧</div><h3>Пока нет тем</h3><p>Найдите тему выше — материалы появятся здесь.</p></div>{% endif %}</section>{% endblock %}

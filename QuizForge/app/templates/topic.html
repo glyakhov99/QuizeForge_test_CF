@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<a class="back" href="/">← Все темы</a><section class="hero compact"><p class="eyebrow">TOPIC WORKSPACE</p><h1>{{ topic.title }}</h1><p>{{ topic.summary }}</p>
+<div class="stats"><div><b>{{ topic.views_30d }}</b><span>просмотров</span></div><div><b>{{ topic.sources|length }}</b><span>источников</span></div><div><b>{{ topic.quizzes|length }}</b><span>викторин</span></div></div>
+<p class="muted">{{ topic.popularity_note }}. Популярность оценивается по просмотрам статьи, это показатель интереса, а не качества информации.</p>
+<form method="post" action="/topics/{{ topic.id }}/generate"><button>✦ Создать пять викторин</button></form></section>
+<section><h2>Исходные материалы</h2>{% for s in topic.sources %}<article class="card source"><div><span class="pill">{{ s.source_type }}</span><h3>{{ s.title }}</h3><p>{{ s.excerpt }}</p><small>{{ s.license_info }}</small></div><a href="{{ s.url }}" target="_blank">Открыть источник ↗</a></article>{% else %}<div class="empty">Источники пока не загружены.</div>{% endfor %}
+<form method="post" action="/media/retry/{{ topic.id }}"><button class="secondary">Повторить загрузку медиа</button></form></section>
+<section><h2>Викторины</h2>{% if topic.quizzes %}<div class="grid">{% for q in topic.quizzes %}<article class="card"><span class="pill">{{ q.status }}</span><h3>{{ q.title }}</h3><p>{{ q.questions|length }} вопросов</p><a href="/editor/{{ q.id }}">Редактор →</a><a href="/play/{{ q.id }}">Играть →</a></article>{% endfor %}</div>{% else %}<div class="empty">Викторины ещё не созданы.</div>{% endif %}</section>{% endblock %}
